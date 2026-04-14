@@ -1,16 +1,15 @@
 package com.axity.tdd;
 
 public class UserServiceImpl implements UserService {
-    private LdapEmulator ldapEmulator;
+    private LdapService ldapService;
 
     public UserServiceImpl() {
-        // Inicializamos con el emulador de LDAP
-        this.ldapEmulator = new LdapEmulator();
+        // Constructor por defecto, si se necesita inicialización
     }
 
-    public UserServiceImpl(LdapEmulator ldapEmulator) {
-        // Constructor para inyección de dependencias (útil para testing)
-        this.ldapEmulator = ldapEmulator;
+    public UserServiceImpl(LdapService ldapService) {
+        // Constructor para inyección de dependencias
+        this.ldapService = ldapService;
     }
 
     @Override
@@ -30,7 +29,7 @@ public class UserServiceImpl implements UserService {
             return false;
         }
         
-        // Delegamos la validación al servicio LDAP
-        return ldapEmulator.isValid(user.getUsername(), user.getPassword()); 
+        // Delegamos la autenticación al servicio LDAP
+        return ldapService.authenticate(user);
     }
 }

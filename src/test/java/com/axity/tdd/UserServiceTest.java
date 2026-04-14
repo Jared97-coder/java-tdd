@@ -7,10 +7,12 @@ import org.junit.jupiter.api.Test;
 public class UserServiceTest {
     
     private UserService userService;
+    private LdapService ldapService;
     
     @BeforeEach
     public void setUp() {
-        this.userService = new UserServiceImpl();
+        this.ldapService = new MockLdapService();
+        this.userService = new UserServiceImpl(ldapService);
     }
     
     @Test
