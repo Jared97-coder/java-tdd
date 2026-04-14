@@ -10,19 +10,19 @@ public class UserServiceTest {
     
     @BeforeEach
     public void setUp() {
-        userService = new UserServiceImpl();
+        this.userService = new UserServiceImpl();
     }
     
     @Test
     public void testValidate() {
-        User user = new User("validUser", "validPassword123");
+        User user = new User("gsegura", "password");
         boolean result = userService.validate(user);
         assertTrue(result, "El usuario con credenciales válidas debe ser validado");
     }
     
     @Test
     public void testValidate_invalidPassword() {
-        User user = new User("validUser", "123");
+        User user = new User("gsegura", "123");
         boolean result = userService.validate(user);
         assertFalse(result, "El usuario con contraseña inválida no debe ser validado");
     }
