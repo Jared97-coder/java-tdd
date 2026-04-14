@@ -14,7 +14,28 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public boolean validate(User user) {
-        // Validamos que el usuario no sea nulo y que tenga un username y password
-        return this.users.get(user.getUsername()).equals(user.getPassword()); 
+        // Validamos que el usuario no sea nulo
+        if (user == null) {
+            return false;
+        }
+        
+        // Validamos que el username no sea nulo
+        if (user.getUsername() == null) {
+            return false;
+        }
+        
+        // Validamos que el password no sea nulo
+        if (user.getPassword() == null) {
+            return false;
+        }
+        
+        // Verificamos si el usuario existe en la base de datos
+        String storedPassword = this.users.get(user.getUsername());
+
+        if (storedPassword == null) {
+            return false;
+        }
+        
+        return storedPassword.equals(user.getPassword()); 
     }
 }
