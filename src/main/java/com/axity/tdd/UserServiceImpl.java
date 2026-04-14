@@ -1,15 +1,16 @@
 package com.axity.tdd;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class UserServiceImpl implements UserService {
-    private Map<String, String> users; // Simulamos una base de datos de usuarios
+    private LdapEmulator ldapEmulator;
 
     public UserServiceImpl() {
-        // Inicializamos la "base de datos" con un usuario válido
-        users = new HashMap<>();
-        users.put("gsegura", "password"); // Usuario válido para las pruebas
+        // Inicializamos con el emulador de LDAP
+        this.ldapEmulator = new LdapEmulator();
+    }
+
+    public UserServiceImpl(LdapEmulator ldapEmulator) {
+        // Constructor para inyección de dependencias (útil para testing)
+        this.ldapEmulator = ldapEmulator;
     }
 
     @Override
@@ -29,13 +30,7 @@ public class UserServiceImpl implements UserService {
             return false;
         }
         
-        // Verificamos si el usuario existe en la base de datos
-        String storedPassword = this.users.get(user.getUsername());
-
-        if (storedPassword == null) {
-            return false;
-        }
-        
-        return storedPassword.equals(user.getPassword()); 
+        // Delegamos la validación al servicio LDAP
+        return ldapEmulator.isValid(user.getUsername(), user.getPassword()); 
     }
 }
