@@ -1,0 +1,26 @@
+# Archivos compilados de Maven
+target/
+
+# Archivos de IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Archivos compilados de Java
+*.class
+
+# Archivos de logs
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~
